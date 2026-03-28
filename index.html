@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACB — Equity Research | Vuong Nhat Trieu</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap');
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #0a0a0a; --ink2: #3a3a3a; --ink3: #6b6b6b;
+    --rule: #d4d0c8; --bg: #faf9f5;
+    --buy: #1a5c2e; --buy-bg: #eef5f0; --buy-border: #b2d4bc;
+    --serif: 'EB Garamond', Georgia, serif;
+    --mono: 'DM Mono', 'Courier New', monospace;
+  }
+  html { background: var(--bg); }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--serif); font-size: 11pt; line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 800px; margin: 0 auto;
+    padding: 48px 40px 64px;
+  }
+
+  /* HEADER */
+  .hdr {
+    border-top: 2.5px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 0 8px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 0;
+  }
+  .hdr-left, .hdr-right {
+    font-family: var(--mono); font-size: 8pt;
+    color: var(--ink3); letter-spacing: .05em;
+  }
+  .hdr-right { text-align: right; }
+
+  /* TITLE */
+  .title-block {
+    padding: 24px 0 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .title-ticker {
+    font-family: var(--mono); font-size: 8pt;
+    letter-spacing: .14em; color: var(--ink3); margin-bottom: 8px;
+  }
+  .title-main {
+    font-size: 26pt; font-weight: 400; line-height: 1.15;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .title-sub {
+    font-size: 12pt; font-style: italic;
+    color: var(--ink2); margin-bottom: 18px;
+  }
+  .rec-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .rec-badge {
+    font-family: var(--mono); font-size: 8pt; letter-spacing: .1em;
+    padding: 4px 14px;
+    background: var(--buy-bg); color: var(--buy);
+    border: 1px solid var(--buy-border);
+  }
+  .rec-price { font-family: var(--mono); font-size: 8.5pt; color: var(--ink2); }
+  .rec-price span { color: var(--ink); font-weight: 500; }
+  .upside { font-family: var(--mono); font-size: 8.5pt; color: var(--buy); font-weight: 500; }
+
+  /* SNAPSHOT */
+  .snapshot {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border-bottom: 1px solid var(--rule);
+  }
+  .snap-cell {
+    padding: 12px 12px 12px 0;
+    border-right: 1px solid var(--rule);
+  }
+  .snap-cell:first-child { padding-left: 0; }
+  .snap-cell:last-child { border-right: none; padding-right: 0; }
+  .snap-l {
+    font-family: var(--mono); font-size: 7.5pt;
+    color: var(--ink3); letter-spacing: .05em; margin-bottom: 4px;
+  }
+  .snap-v { font-family: var(--mono); font-size: 9.5pt; color: var(--ink); font-weight: 500; }
+  .snap-v.green { color: var(--buy); }
+
+  /* TWO COL */
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 36px; padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .one-col { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+
+  /* SECTION LABEL */
+  .sec-label {
+    font-family: var(--mono); font-size: 7.5pt;
+    letter-spacing: .12em; color: var(--ink3);
+    text-transform: uppercase; margin-bottom: 12px;
+    padding-bottom: 5px; border-bottom: 1px solid var(--rule);
+  }
+
+  /* THESIS */
+  p { font-size: 10.5pt; color: var(--ink2); line-height: 1.7; margin-bottom: 8px; }
+  .thesis-item {
+    display: flex; gap: 12px; margin-bottom: 9px;
+    font-size: 10pt; color: var(--ink2); line-height: 1.65;
+  }
+  .thesis-dot { color: var(--ink3); flex-shrink: 0; margin-top: 1px; }
+  .thesis-item strong { color: var(--ink); font-weight: 500; }
+
+  /* VALUATION ROWS */
+  .val-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 6px 0; border-bottom: 1px solid var(--rule);
+    font-size: 10pt;
+  }
+  .val-row:last-child { border-bottom: none; }
+  .val-lbl { color: var(--ink3); }
+  .val-num { font-family: var(--mono); font-size: 9pt; color: var(--ink); }
+  .val-num.green { color: var(--buy); font-weight: 500; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  thead tr { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  thead th {
+    font-family: var(--mono); font-size: 7.5pt;
+    letter-spacing: .04em; font-weight: 500; color: var(--ink);
+    padding: 7px 0; text-align: right;
+  }
+  thead th:first-child { text-align: left; }
+  tbody tr { border-bottom: 1px solid var(--rule); }
+  tbody td { padding: 7px 0; color: var(--ink2); text-align: right; }
+  tbody td:first-child { text-align: left; color: var(--ink); }
+  tfoot tr { border-top: 1.5px solid var(--ink); }
+  tfoot td {
+    padding: 6px 0; font-family: var(--mono);
+    font-size: 8pt; color: var(--ink3); text-align: right;
+  }
+  tfoot td:first-child { text-align: left; }
+  .acb-row td { font-weight: 500; color: var(--ink); }
+  .acb-note { font-style: italic; font-size: 8.5pt; color: var(--buy) !important; }
+
+  /* RISKS */
+  .risk-item {
+    display: flex; gap: 14px; margin-bottom: 8px;
+    font-size: 10pt; color: var(--ink2); line-height: 1.65;
+  }
+  .risk-n {
+    font-family: var(--mono); font-size: 8pt;
+    color: var(--ink3); flex-shrink: 0; margin-top: 2px;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 32px; padding-top: 12px;
+    border-top: 1.5px solid var(--ink);
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 24px;
+  }
+  .footer-disc {
+    font-size: 8.5pt; font-style: italic;
+    color: var(--ink3); line-height: 1.5; max-width: 560px;
+  }
+  .footer-page { font-family: var(--mono); font-size: 8pt; color: var(--ink3); white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    .page { padding: 28px 20px 48px; }
+    .two-col { grid-template-columns: 1fr; gap: 0; }
+    .two-col > div { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    .two-col > div:last-child { border-bottom: none; }
+    .snapshot { grid-template-columns: repeat(3, 1fr); }
+    .snapshot .snap-cell:nth-child(3) { border-right: none; }
+    .title-main { font-size: 20pt; }
+    .rec-row { gap: 10px; }
+    .footer { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hdr">
+    <div class="hdr-left">EQUITY RESEARCH &nbsp;|&nbsp; VIETNAM BANKING</div>
+    <div class="hdr-right">MARCH 2026 &nbsp;|&nbsp; VUONG NHAT TRIEU</div>
+  </div>
+
+  <div class="title-block">
+    <div class="title-ticker">ACB &nbsp;/&nbsp; ASIA COMMERCIAL BANK &nbsp;/&nbsp; HOSE</div>
+    <div class="title-main">Stable Profitability with<br>Attractive Valuation</div>
+    <div class="title-sub">Initiation of Coverage</div>
+    <div class="rec-row">
+      <div class="rec-badge">BUY</div>
+      <div class="rec-price">Target Price &nbsp;<span>VND 33,579</span></div>
+      <div class="rec-price">Current Price &nbsp;<span>VND 23,350</span></div>
+      <div class="upside">+44% upside</div>
+    </div>
+  </div>
+
+  <div class="snapshot">
+    <div class="snap-cell">
+      <div class="snap-l">TICKER</div>
+      <div class="snap-v">ACB</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-l">CURRENT P/B</div>
+      <div class="snap-v">1.26x</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-l">TARGET P/B</div>
+      <div class="snap-v green">1.3x</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-l">FORWARD ROE</div>
+      <div class="snap-v">~17%</div>
+    </div>
+    <div class="snap-cell">
+      <div class="snap-l">FORWARD NIM</div>
+      <div class="snap-v">~4.2%</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-label">Investment Thesis</div>
+      <div class="thesis-item">
+        <span class="thesis-dot">—</span>
+        <span><strong>Loan growth:</strong> We forecast ~15% annual growth in 2026–2027, driven by ACB's strong retail and SME franchise alongside Vietnam's improving credit demand.</span>
+      </div>
+      <div class="thesis-item">
+        <span class="thesis-dot">—</span>
+        <span><strong>Stable profitability:</strong> NIM expected to hold at ~4.2%; ROE to stabilize near 17%, underpinned by disciplined underwriting and favorable loan mix.</span>
+      </div>
+      <div class="thesis-item">
+        <span class="thesis-dot">—</span>
+        <span><strong>Attractive valuation:</strong> ACB trades at 1.26x P/B — a discount to peer average of 1.47x — despite comparable asset quality and earnings consistency.</span>
+      </div>
+    </div>
+    <div>
+      <div class="sec-label">Valuation</div>
+      <div class="val-row"><span class="val-lbl">Methodology</span><span class="val-num">Forward P/B</span></div>
+      <div class="val-row"><span class="val-lbl">2026E BVPS (VND)</span><span class="val-num">25,830</span></div>
+      <div class="val-row"><span class="val-lbl">Target P/B multiple</span><span class="val-num">1.3x</span></div>
+      <div class="val-row"><span class="val-lbl">Target price (VND)</span><span class="val-num green">33,579</span></div>
+      <div class="val-row"><span class="val-lbl">Current price (VND)</span><span class="val-num">23,350</span></div>
+      <div class="val-row"><span class="val-lbl">Implied upside</span><span class="val-num green">44%</span></div>
+    </div>
+  </div>
+
+  <div class="one-col">
+    <div class="sec-label">Financial Summary &nbsp;(VND bn)</div>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>2025A</th>
+          <th>2026E</th>
+          <th>2027E</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Gross loans</td><td>679,152</td><td>774,233</td><td>874,884</td></tr>
+        <tr><td>Net interest income</td><td>26,905</td><td>29,794</td><td>33,806</td></tr>
+        <tr><td>Net profit</td><td>15,624</td><td>17,876</td><td>20,284</td></tr>
+        <tr><td>ROE</td><td>18%</td><td>17%</td><td>17%</td></tr>
+        <tr><td>NIM</td><td>—</td><td>~4.2%</td><td>~4.2%</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Source: Company data, author estimates</td><td></td><td></td><td></td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="one-col">
+    <div class="sec-label">Peer Comparison</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Bank</th>
+          <th>P/B</th>
+          <th>P/E</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="acb-row">
+          <td>ACB</td><td>1.26x</td><td>7.6x</td>
+          <td class="acb-note">Subject</td>
+        </tr>
+        <tr><td>MBB</td><td>1.55x</td><td>7.9x</td><td></td></tr>
+        <tr><td>STB</td><td>2.07x</td><td>20.9x</td><td></td></tr>
+        <tr><td>TCB</td><td>1.25x</td><td>8.4x</td><td></td></tr>
+        <tr><td>VPB</td><td>1.22x</td><td>8.5x</td><td></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Peer average</td><td>1.47x</td><td>10.7x</td><td></td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="one-col">
+    <div class="sec-label">Key Risks</div>
+    <div class="risk-item"><span class="risk-n">01</span><span>Slower-than-expected credit growth if macroeconomic conditions weaken, weighing on loan expansion and earnings.</span></div>
+    <div class="risk-item"><span class="risk-n">02</span><span>Deterioration in asset quality leading to higher provisioning costs, compressing net profit and ROE.</span></div>
+    <div class="risk-item"><span class="risk-n">03</span><span>Margin pressure from rising funding costs or intensified competition in the retail lending segment.</span></div>
+    <div class="risk-item"><span class="risk-n">04</span><span>Regulatory changes, including SBV credit growth caps, that constrain ACB's loan book expansion.</span></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-disc">For educational purposes only. Does not constitute investment advice. Analysis reflects the author's views based on publicly available information.</div>
+    <div class="footer-page">1 of 1</div>
+  </div>
+
+</div>
+</body>
+</html>
